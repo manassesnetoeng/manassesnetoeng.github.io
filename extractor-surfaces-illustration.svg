@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#edf4f5"/><stop offset="1" stop-color="#bccfd4"/>
+    </linearGradient>
+    <linearGradient id="seat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bdd1d6"/><stop offset="1" stop-color="#71929d"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#07182f" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <rect width="960" height="500" fill="url(#bg)"/>
+  <g opacity=".28" stroke="#174b84" stroke-width="1">
+    <path d="M0 90H960M0 180H960M0 270H960M0 360H960M0 450H960"/><path d="M120 0V500M240 0V500M360 0V500M480 0V500M600 0V500M720 0V500M840 0V500"/>
+  </g>
+  <g transform="translate(52 38)">
+    <rect x="0" y="0" width="430" height="424" rx="10" fill="#f8faf9" fill-opacity=".88" stroke="#8ea9b0" filter="url(#shadow)"/>
+    <text x="26" y="38" fill="#07182f" font-family="Consolas, monospace" font-size="15">CATIA_SURFACE_EXTRACTION</text>
+    <circle cx="378" cy="28" r="5" fill="#48a879"/><circle cx="398" cy="28" r="5" fill="#f4cf64"/><circle cx="418" cy="28" r="5" fill="#174b84"/>
+    <g transform="translate(30 72)" fill="none" stroke="#174b84" stroke-width="1.25">
+      <path d="M72 250C42 210 48 152 83 112C112 78 172 70 208 98C246 128 270 176 254 230C238 277 118 286 72 250Z" fill="url(#seat)" stroke="#174b84" stroke-width="2"/>
+      <path d="M83 112C132 153 196 154 208 98M48 152C112 180 209 186 270 176M72 250C132 217 213 222 254 230M112 78C146 124 174 198 118 286M208 98C182 169 190 230 238 277"/>
+      <path d="M54 198C120 237 214 238 270 222M84 112C124 132 158 139 208 98M86 160C143 172 211 170 252 151" opacity=".72"/>
+      <path d="M103 117L103 240M145 91L145 260M187 102L187 266M229 128L229 252" opacity=".55"/>
+    </g>
+    <g fill="#174b84" stroke="#07182f" stroke-width="1">
+      <circle cx="102" cy="322" r="5"/><circle cx="218" cy="240" r="5"/><circle cx="306" cy="160" r="5"/><circle cx="284" cy="306" r="5"/>
+    </g>
+    <path d="M102 322L218 240L306 160L284 306Z" fill="none" stroke="#f4cf64" stroke-width="3" stroke-dasharray="8 7"/>
+  </g>
+  <g transform="translate(520 38)">
+    <rect x="0" y="0" width="388" height="424" rx="10" fill="#07182f" filter="url(#shadow)"/>
+    <rect x="24" y="24" width="340" height="68" rx="6" fill="#102d51" stroke="#2f5a7e"/>
+    <text x="44" y="52" fill="#91b9cf" font-family="Consolas, monospace" font-size="12">PYTHON AUTOMATION</text>
+    <text x="44" y="75" fill="#ffffff" font-family="Consolas, monospace" font-size="16">extract_surface_data()</text>
+    <rect x="24" y="112" width="340" height="92" rx="6" fill="#f8faf9"/>
+    <text x="44" y="140" fill="#69717a" font-family="Arial, sans-serif" font-size="12">EXTRACTION RESULT</text>
+    <text x="44" y="180" fill="#07182f" font-family="Consolas, monospace" font-size="23">AREA  1.842 m²</text>
+    <g transform="translate(24 224)">
+      <rect width="340" height="60" rx="6" fill="#174b84"/><text x="20" y="26" fill="#bdd1d6" font-family="Arial, sans-serif" font-size="11">ESTIMATED FABRIC</text><text x="20" y="47" fill="#ffffff" font-family="Consolas, monospace" font-size="15">2.16 m  ·  1.8 kg</text>
+    </g>
+    <g transform="translate(24 300)">
+      <rect width="340" height="92" rx="6" fill="#f4cf64"/><text x="20" y="28" fill="#07182f" font-family="Arial, sans-serif" font-size="11">AUTOMATED COST ESTIMATE</text><text x="20" y="69" fill="#07182f" font-family="Consolas, monospace" font-size="28">R$ 1.248,60</text>
+    </g>
+  </g>
+  <path d="M455 256C478 256 493 256 520 256" fill="none" stroke="#174b84" stroke-width="4" stroke-dasharray="10 8"/>
+  <polygon points="520,256 504,248 504,264" fill="#174b84"/>
+</svg>
