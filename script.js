@@ -1,3 +1,186 @@
+const translations = {
+  pt: {
+    available: 'Disponível para oportunidades',
+    heroTitle: 'Transformando<br><em>problemas reais</em><br>em sistemas úteis.',
+    heroLead: 'Engenheiro de Controle e Automação e pós-graduado em IA e Machine Learning, atuando como desenvolvedor e pesquisador em automação, otimização de processos, simulação e inteligência artificial.',
+    viewProjects: 'Ver projetos',
+    whatsapp: 'WhatsApp',
+    navAbout: 'Sobre', navExperience: 'Experiência', navProjects: 'Projetos', navEducation: 'Formação', navContact: 'Contato'
+  },
+  en: {
+    available: 'Available for opportunities',
+    heroTitle: 'Turning<br><em>real problems</em><br>into useful systems.',
+    heroLead: 'Control and Automation Engineer and postgraduate in AI and Machine Learning, working as a developer and researcher in automation, process optimization, simulation, and artificial intelligence.',
+    viewProjects: 'View projects',
+    whatsapp: 'WhatsApp',
+    navAbout: 'About', navExperience: 'Experience', navProjects: 'Projects', navEducation: 'Education', navContact: 'Contact'
+  }
+};
+
+const pageTranslations = {
+  pt: {
+    title: 'Manassés Fernandes | Desenvolvedor & Engenheiro',
+    stats: ['14+', '10+', '2025'],
+    statsDescriptions: ['anos com pesquisa e robótica', 'produções técnicas e científicas', 'pesquisador na Ford via IEL'],
+    aboutKicker: '01 / Perfil', aboutTitle: 'Automação aplicada.<br><em>Processos inteligentes.</em>',
+    about: [
+      'Atuo no desenvolvimento de soluções que conectam engenharia, programação e dados. Minha trajetória combina pesquisa acadêmica, automação de processos, robótica educacional e inteligência artificial.',
+      'Busco construir sistemas claros, reutilizáveis e orientados a resultado: desde o tratamento de dados até interfaces de projeto guiadas por simulação.'
+    ],
+    skills: [
+      ['Otimização & Metamodelagem', 'modeFRONTIER, DOE, RSM, metamodelos e redes neurais.'],
+      ['IA & Dados', 'Python, preparação e validação de dados, machine learning e avaliação de modelos.'],
+      ['CAD / CAE', 'CATIA, SolidWorks, AutoCAD, SimSolid e Moldflow.'],
+      ['Automação', 'Scripts e macros, integração entre ferramentas, pós-processamento e extração de resultados.'],
+      ['Infraestrutura & Prototipagem', 'HPC, MySQL, impressão 3D, Arduino, ESP32, ESP8266, CNC e corte a laser.']
+    ],
+    experienceKicker: '02 / Trajetória', experienceTitle: 'Experiência que<br>gera <em>impacto.</em>',
+    projectKicker: '03 / Portfólio', projectTitle: 'Projetos recentes<br><em>e ativos.</em>',
+    filters: ['Todos', 'SaaS', 'Websites', 'IA & Dados', 'Pesquisa', 'Robótica'],
+    projectCards: [
+      ['Interface Inteligente para Projeto Guiado por Simulação', 'Workflow integrado de automação e otimização de processos para acelerar o ciclo de desenvolvimento de peças, conectando CATIA, Moldflow, modeFRONTIER e SimSolid em um ambiente CAD/CAE orientado à eficiência.', 'Integrações com simulações em HPC, pós-processamento automatizado, otimização multidisciplinar e metamodelagem por redes neurais para apoiar decisões rápidas de projeto.', 'Ferramentas integradas: CATIA, Moldflow, modeFRONTIER, SimSolid, HPC e implantação em ambiente Google Cloud Platform (GCP).'],
+      ['Extractor Surfaces', 'Aplicação em Python desenvolvida na Ford para automatizar a extração de áreas em superfícies do CATIA e gerar estimativas organizadas de consumo e custo de tecidos para assentos de veículos.', 'Automação CAD · Processamento de superfícies · Cálculo de áreas · Estimativa de materiais'],
+      ['Sistema de Renovação de Ar para Ambientes Climatizados', 'Proposta de sistema de baixo custo para renovação de ar em ambientes climatizados por aparelhos split, envolvendo programação em C, prototipagem com microcontroladores, simulações CAE e análise de dados ambientais.'],
+      ['Floweven — Gestão de Eventos Científicos', 'Plataforma SaaS utilizada em eventos científicos, incluindo instituições como o Instituto Federal Baiano, para centralizar submissões, avaliação por pares, atividades, resultados, rankings e emissão de certificados.', 'Banco de dados PostgreSQL · API REST · Autenticação · Supabase · Deploy na Vercel · PDF e Excel'],
+      ['TeraFlow — Gestão para Terapeutas', 'Plataforma SaaS para gestão clínica, agenda, pacientes, prontuários, financeiro e acompanhamento contínuo por meio do TheraLink.', 'API REST · LGPD · Google Calendar · Resend · Realtime · Deploy na Vercel'],
+      ['FEMMIC — Website de Evento Científico', 'Website desenvolvido para o Instituto Federal de Educação, Ciência e Tecnologia da Bahia, apresentando programação, submissões, cronograma e informações da Feira de Municípios e do evento FEMMIC.', 'React Router · Interface responsiva · Deploy web · Componentização'],
+      ['MTEK — Robótica Educacional', 'Website institucional de uma empresa com mais de 10 anos no mercado, com loja online de kits e componentes e sistema de matrículas para cursos de robótica educacional.', 'Loja web · Sistema de matrículas · Interface responsiva · Deploy web'],
+      ['RobôDelas', 'Projeto de educação científica orientado por Manassés Neto para incentivar o protagonismo feminino na robótica, utilizando lixo eletrônico para construir protótipos sustentáveis e funcionais.', 'Conquistou 1º lugar no Encontro Nacional de Jovens Cientistas e recebeu destaque nacional em iniciativas educacionais apresentadas durante a COP30. O projeto utiliza robótica, STEAM e reutilização de materiais para desenvolver criatividade, pensamento computacional e confiança das estudantes.'],
+      ['R.O.V MERO — Vigilância e Conservação da Biodiversidade Marinha', 'Projeto de iniciação científica orientado e tutoriado por Manassés Fernandes Costa Neto, apresentado na FEMMIC 2026.', 'Utiliza visão computacional com inteligência artificial para identificar espécies invasoras. Homologado para exposição na XIV FECEAP — Feira de Ciências e Engenharia do Estado do Amapá, evento voltado à apresentação e avaliação de trabalhos científicos e tecnológicos de estudantes. A participação representa a Bahia em uma feira realizada em outro estado.'],
+      ['Olimpíada Brasileira de Robótica — Modalidades Prática e Teórica', 'Atuação como orientador e tutor de equipes em projetos de robótica educativa, preparando estudantes para as modalidades prática e teórica da Olimpíada Brasileira de Robótica.', 'Orientação voltada à programação, montagem de robôs, resolução de desafios, lógica, fundamentos teóricos e desenvolvimento de equipes participantes em competições estaduais e nacionais.']
+    ],
+    educationKicker: '04 / Formação', educationTitle: 'Cursos recentes concluídos',
+    contact: 'Tem uma oportunidade ou projeto em mente?', contactMain: 'Vamos conversar',
+    footerCourse: 'Cursos recentes concluídos'
+  },
+  en: {
+    title: 'Manassés Fernandes | Developer & Engineer',
+    stats: ['14+', '10+', '2025'],
+    statsDescriptions: ['years in research and robotics', 'technical and scientific publications', 'researcher at Ford via IEL'],
+    aboutKicker: '01 / Profile', aboutTitle: 'Applied automation.<br><em>Intelligent processes.</em>',
+    about: [
+      'I develop solutions that connect engineering, programming, and data. My career combines academic research, process automation, educational robotics, and artificial intelligence.',
+      'I build clear, reusable, outcome-driven systems, from data processing to simulation-guided project interfaces.'
+    ],
+    skills: [
+      ['Optimization & Metamodeling', 'modeFRONTIER, DOE, RSM, metamodels, and neural networks.'],
+      ['AI & Data', 'Python, data preparation and validation, machine learning, and model evaluation.'],
+      ['CAD / CAE', 'CATIA, SolidWorks, AutoCAD, SimSolid, and Moldflow.'],
+      ['Automation', 'Scripts and macros, tool integration, post-processing, and results extraction.'],
+      ['Infrastructure & Prototyping', 'HPC, MySQL, 3D printing, Arduino, ESP32, ESP8266, CNC, and laser cutting.']
+    ],
+    experienceKicker: '02 / Career', experienceTitle: 'Experience that<br>creates <em>impact.</em>',
+    projectKicker: '03 / Portfolio', projectTitle: 'Recent and<br><em>active projects.</em>',
+    filters: ['All', 'SaaS', 'Websites', 'AI & Data', 'Research', 'Robotics'],
+    projectCards: [
+      ['Smart Interface for Simulation-Driven Design', 'Integrated engineering automation and process optimization workflow to accelerate part development by connecting CATIA, Moldflow, modeFRONTIER, and SimSolid in an efficiency-focused CAD/CAE environment.', 'HPC simulation integration, automated post-processing, multidisciplinary optimization, and neural-network metamodeling to support faster design decisions.', 'Integrated tools: CATIA, Moldflow, modeFRONTIER, SimSolid, HPC, and deployment in Google Cloud Platform (GCP).'],
+      ['Extractor Surfaces', 'Python application developed at Ford to automate surface area extraction in CATIA and generate organized estimates of textile consumption and cost for vehicle seats.', 'CAD automation · Surface processing · Area calculation · Material estimation'],
+      ['Low-Cost Air Renewal System for Air-Conditioned Environments', 'Proposal for a low-cost system to renew air in artificially conditioned environments using split units, involving C programming, microcontroller prototyping, CAE simulations, and environmental data analysis.'],
+      ['Floweven — Scientific Event Management', 'SaaS platform used for scientific events, including institutions such as the Federal Institute of Bahia, to centralize submissions, peer review, activities, results, rankings, and certificate issuance.', 'PostgreSQL database · REST API · Authentication · Supabase · Vercel deployment · PDF and Excel'],
+      ['TeraFlow — Practice Management for Therapists', 'SaaS platform for clinical management, scheduling, patient records, financial control, and continuous follow-up through TeraLink.', 'REST API · LGPD · Google Calendar · Resend · Realtime · Vercel deployment'],
+      ['FEMMIC — Scientific Event Website', 'Website developed for the Federal Institute of Education, Science and Technology of Bahia, presenting the event schedule, submissions, timeline, and participant information.', 'React Router · Responsive interface · Web deployment · Component-based architecture'],
+      ['MTEK — Educational Robotics', 'Institutional website for a company with more than ten years in the market, featuring an online store for kits and components and an enrollment system for robotics courses.', 'Web store · Enrollment system · Responsive interface · Web deployment'],
+      ['RobôDelas', 'Scientific education project led by Manassés Neto to encourage female participation in robotics, using electronic waste to build sustainable and functional prototypes.', 'First place at the National Meeting of Young Scientists and national recognition during COP30. The project uses robotics, STEAM, and material reuse to build creativity, computational thinking, and student confidence.'],
+      ['R.O.V MERO — Marine Biodiversity Conservation', 'Scientific initiation project led and tutored by Manassés Fernandes Costa Neto, presented at FEMMIC 2026.', 'Uses artificial-intelligence-based computer vision to identify invasive species. Homologated for the XIV FECEAP, a science and engineering fair in Amapá, representing Bahia at national level.'],
+      ['Brazilian Robotics Olympiad — Practice and Theory', 'Mentoring and tutoring of student teams in educational robotics projects, preparing participants for the practice and theory stages of the Brazilian Robotics Olympiad.', 'Mentoring in programming, robot assembly, challenge solving, logic, theoretical fundamentals, and team development for state and national competitions.']
+    ],
+    educationKicker: '04 / Education', educationTitle: 'Recent completed courses',
+    contact: 'Do you have an opportunity or project in mind?', contactMain: 'Let’s talk',
+    footerCourse: 'Recent completed courses'
+  }
+};
+
+function applyPageTranslations(language) {
+  const copy = pageTranslations[language] || pageTranslations.pt;
+  document.title = copy.title;
+
+  const setText = (selector, text, index = 0) => {
+    const elements = document.querySelectorAll(selector);
+    if (elements[index]) elements[index].textContent = text;
+  };
+  const setHtml = (selector, html, index = 0) => {
+    const elements = document.querySelectorAll(selector);
+    if (elements[index]) elements[index].innerHTML = html;
+  };
+
+  setText('.hero-stats dt', copy.stats[0], 0);
+  setText('.hero-stats dt', copy.stats[1], 1);
+  setText('.hero-stats dt', copy.stats[2], 2);
+  setText('.hero-stats dd', copy.statsDescriptions[0], 0);
+  setText('.hero-stats dd', copy.statsDescriptions[1], 1);
+  setText('.hero-stats dd', copy.statsDescriptions[2], 2);
+
+  setText('#sobre .section-kicker', copy.aboutKicker);
+  setHtml('#sobre h2', copy.aboutTitle);
+  setText('#sobre .about-copy p', copy.about[0], 0);
+  setText('#sobre .about-copy p', copy.about[1], 1);
+
+  copy.skills.forEach((item, index) => {
+    setText('.skills-grid h3', item[0], index);
+    setText('.skills-grid p', item[1], index);
+  });
+
+  setText('#experiencia .section-kicker', copy.experienceKicker);
+  setHtml('#experiencia .section-heading h2', copy.experienceTitle);
+  setText('#projetos .section-kicker', copy.projectKicker);
+  setHtml('#projetos .section-heading h2', copy.projectTitle);
+
+  document.querySelectorAll('.filter').forEach((button, index) => {
+    if (copy.filters[index]) button.textContent = copy.filters[index];
+  });
+
+  const cards = document.querySelectorAll('.project-grid .project-card');
+  copy.projectCards.forEach((project, index) => {
+    const card = cards[index];
+    if (!card) return;
+    const title = card.querySelector('h3');
+    const paragraphs = card.querySelectorAll('.project-content p');
+    if (title) title.textContent = project[0];
+    if (paragraphs[0]) paragraphs[0].textContent = project[1];
+    if (paragraphs[1] && project[2]) paragraphs[1].textContent = project[2];
+  });
+
+  setText('#formacao .section-kicker', copy.educationKicker);
+  setText('.recent-courses-heading span', copy.educationTitle);
+  setText('.contact-section > p', copy.contact);
+  const mainContact = document.querySelector('.contact-actions > a:first-child');
+  if (mainContact) mainContact.innerHTML = `${copy.contactMain} <span>↗</span>`;
+}
+
+function setLanguage(language) {
+  const dictionary = translations[language] || translations.pt;
+  document.documentElement.lang = language === 'en' ? 'en' : 'pt-BR';
+  applyPageTranslations(language);
+
+  document.querySelectorAll('[data-i18n]').forEach((element) => {
+    const key = element.dataset.i18n;
+    if (!dictionary[key]) return;
+    if (key === 'heroTitle') {
+      element.innerHTML = dictionary[key];
+    } else if (element.firstElementChild && key === 'available') {
+      element.innerHTML = `<span></span> ${dictionary[key]}`;
+    } else if (element.classList.contains('button-primary')) {
+      element.innerHTML = `${dictionary[key]} <span aria-hidden="true">↘</span>`;
+    } else {
+      element.textContent = dictionary[key];
+    }
+  });
+
+  document.querySelectorAll('.language-switch button').forEach((button) => {
+    const active = button.dataset.lang === language;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+
+  localStorage.setItem('curriculum-language', language);
+}
+
+document.querySelectorAll('.language-switch button').forEach((button) => {
+  button.addEventListener('click', () => setLanguage(button.dataset.lang));
+});
+
+setLanguage(localStorage.getItem('curriculum-language') || 'pt');
+
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.nav');
 
