@@ -269,12 +269,6 @@ h1 em, h2 em { color: var(--blue); font-family: Georgia, serif; font-weight: 400
 .language-video-toggle { padding: 3px 8px; border: 1px solid rgba(17,24,39,.25); border-radius: 999px; background: rgba(255,255,255,.55); color: var(--ink); font-family: "DM Mono", monospace; font-size: 9px; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
 .language-video-toggle:hover { background: var(--navy); border-color: var(--navy); color: var(--white); }
 .language-video { width: 100%; height: auto; max-height: 220px; display: block; border-radius: 4px; background: #051226; }
-.education-grid:has(.languages-card.is-expanded) { grid-template-columns: repeat(4, 1fr); }
-.education-grid:has(.languages-card.is-expanded) article:nth-child(4) { border-right: 0; }
-.languages-card.is-expanded { grid-column: 1 / -1; min-height: auto; padding: 28px 0 10px; border-right: 0; border-top: 1px solid rgba(17,24,39,.2); }
-.languages-card.is-expanded h3 { margin-top: 24px; }
-.languages-card.is-expanded .language-video-box { max-width: 780px; padding: 14px; }
-.languages-card.is-expanded .language-video { max-height: 520px; }
 
 .contact-section { min-height: 360px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--navy); color: white; text-align: center; }
 .contact-section p { margin: 0 0 15px; color: #b7c2cd; }
@@ -293,6 +287,15 @@ footer div { display: flex; gap: 24px; }
 .modal-close { position: absolute; top: 18px; right: 24px; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: transparent; color: white; font-size: 28px; line-height: 1; cursor: pointer; }
 .modal-nav { width: 48px; height: 48px; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: rgba(255,255,255,.08); color: white; font-size: 36px; line-height: 36px; cursor: pointer; }
 
+.video-modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px; background: rgba(5,18,38,.76); backdrop-filter: blur(4px); }
+.video-modal[hidden] { display: none; }
+.video-modal-dialog { width: min(720px, 92vw); padding: 14px 16px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: var(--navy); color: var(--white); box-shadow: 0 24px 64px rgba(0,0,0,.45); }
+.video-modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.video-modal-title { font-family: "DM Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--yellow); }
+.video-modal-close { width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.28); border-radius: 50%; background: transparent; color: var(--white); font-size: 22px; line-height: 1; cursor: pointer; display: grid; place-items: center; transition: background .2s, border-color .2s; }
+.video-modal-close:hover { background: rgba(255,255,255,.12); border-color: var(--yellow); }
+.video-modal-player { width: 100%; height: auto; max-height: 70vh; display: block; border-radius: 6px; background: #000; }
+
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
@@ -302,10 +305,9 @@ footer div { display: flex; gap: 24px; }
   .portrait-frame { width: 82%; }
   .portrait-tag { right: -35px; }
   .project-grid { grid-template-columns: 1fr 1fr; }
-  .education-grid, .education-grid:has(.languages-card.is-expanded) { grid-template-columns: 1fr 1fr; }
+  .education-grid { grid-template-columns: 1fr 1fr; }
   .education-grid article:nth-child(2n) { border-right: 0; }
   .education-grid article { border-bottom: 1px solid rgba(17,24,39,.2); }
-  .languages-card.is-expanded { border-bottom: 0; }
 }
 
 @media (max-width: 720px) {
@@ -349,10 +351,9 @@ footer div { display: flex; gap: 24px; }
   .filter { white-space: nowrap; }
   .project-grid { grid-template-columns: 1fr; }
   .project-card { min-height: 480px; }
-  .education-grid, .education-grid:has(.languages-card.is-expanded) { grid-template-columns: 1fr; }
+  .education-grid { grid-template-columns: 1fr; }
   .education-grid article, .education-grid article:not(:first-child) { min-height: 220px; border-right: 0; padding: 24px 0; }
   .education-grid h3 { margin-top: 35px; }
-  .languages-card.is-expanded .language-video { max-height: 420px; }
   .contact-section { min-height: 300px; padding: 40px 24px; }
   footer { height: auto; min-height: 100px; gap: 20px; }
 }

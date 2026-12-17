@@ -90,11 +90,14 @@ const pageTranslations = {
   }
 };
 
-function getVideoToggleLabel(language, isExpanded) {
-  if (language === 'en') {
-    return isExpanded ? 'Reduce ↙' : 'Expand ⤢';
-  }
-  return isExpanded ? 'Reduzir ↙' : 'Ampliar ⤢';
+function updateVideoModalCopy(language) {
+  const isEnglish = language === 'en';
+  const title = document.querySelector('.video-modal-title');
+  const closeButton = document.querySelector('.video-modal-close');
+  const modalPlayer = document.querySelector('.video-modal-player');
+  if (title) title.textContent = isEnglish ? 'English presentation' : 'Apresentação em inglês';
+  if (closeButton) closeButton.setAttribute('aria-label', isEnglish ? 'Close video' : 'Fechar vídeo');
+  if (modalPlayer) modalPlayer.setAttribute('aria-label', isEnglish ? 'Presentation video in English' : 'Vídeo de apresentação em inglês');
 }
 
 function applyPageTranslations(language) {
@@ -212,8 +215,9 @@ function applyPageTranslations(language) {
         if (videoLabel) videoLabel.textContent = 'English presentation';
         if (videoEl) videoEl.setAttribute('aria-label', 'Presentation video in English');
         if (videoToggle) {
-          videoToggle.textContent = getVideoToggleLabel('en', card.classList.contains('is-expanded'));
+          videoToggle.textContent = 'Expand ⤢';
         }
+        updateVideoModalCopy('en');
       } else {
         setText('#formacao .education-grid article:nth-child(' + (index + 1) + ') p', item[2]);
       }
@@ -241,8 +245,9 @@ function applyPageTranslations(language) {
         if (videoLabel) videoLabel.textContent = 'Apresentação em inglês';
         if (videoEl) videoEl.setAttribute('aria-label', 'Vídeo de apresentação em inglês');
         if (videoToggle) {
-          videoToggle.textContent = getVideoToggleLabel('pt', card.classList.contains('is-expanded'));
+          videoToggle.textContent = 'Ampliar ⤢';
         }
+        updateVideoModalCopy('pt');
       } else {
         setText('#formacao .education-grid article:nth-child(' + (index + 1) + ') p', item[2]);
       }
@@ -318,17 +323,39 @@ document.querySelectorAll('.language-switch button').forEach((button) => {
 
 setLanguage(localStorage.getItem('curriculum-language-preference') || 'en');
 
-const languagesCard = document.querySelector('.languages-card');
 const languageVideoToggle = document.querySelector('.language-video-toggle');
+const inlineLanguageVideo = document.querySelector('.language-video');
+const videoModal = document.querySelector('.video-modal');
+const videoModalPlayer = document.querySelector('.video-modal-player');
+const videoModalClose = document.querySelector('.video-modal-close');
 
-languageVideoToggle?.addEventListener('click', () => {
-  if (!languagesCard) return;
-  const isExpanded = languagesCard.classList.toggle('is-expanded');
-  languageVideoToggle.setAttribute('aria-expanded', String(isExpanded));
-  languageVideoToggle.textContent = getVideoToggleLabel(
-    document.documentElement.lang === 'en' ? 'en' : 'pt',
-    isExpanded
-  );
+function openVideoModal() {
+  if (!videoModal) return;
+  if (inlineLanguageVideo) {
+    inlineLanguageVideo.pause();
+    if (videoModalPlayer && inlineLanguageVideo.currentTime > 0) {
+      videoModalPlayer.currentTime = inlineLanguageVideo.currentTime;
+    }
+  }
+  videoModal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  languageVideoToggle?.setAttribute('aria-expanded', 'true');
+  videoModalClose?.focus();
+}
+
+function closeVideoModal() {
+  if (!videoModal || videoModal.hidden) return;
+  videoModalPlayer?.pause();
+  videoModal.hidden = true;
+  document.body.style.overflow = '';
+  languageVideoToggle?.setAttribute('aria-expanded', 'false');
+  languageVideoToggle?.focus();
+}
+
+languageVideoToggle?.addEventListener('click', openVideoModal);
+videoModalClose?.addEventListener('click', closeVideoModal);
+videoModal?.addEventListener('click', (event) => {
+  if (event.target === videoModal) closeVideoModal();
 });
 
 const menuButton = document.querySelector('.menu-toggle');
@@ -446,6 +473,10 @@ galleryModal?.addEventListener('click', (event) => {
 });
 
 document.addEventListener('keydown', (event) => {
+  if (videoModal && !videoModal.hidden && event.key === 'Escape') {
+    closeVideoModal();
+    return;
+  }
   if (!galleryModal || galleryModal.hidden) return;
   if (event.key === 'Escape') closeGallery();
   if (event.key === 'ArrowLeft') moveGallery(-1);
