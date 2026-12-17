@@ -40,6 +40,9 @@ img { display: block; max-width: 100%; }
 .nav a:not(.nav-cta)::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -5px; height: 2px; background: var(--ink); transition: right .25s ease; }
 .nav a:hover::after { right: 0; }
 .nav-cta { background: var(--navy); color: white; padding: 12px 18px; }
+.language-switch { display: flex; margin-left: 14px; border: 1px solid var(--line); background: rgba(251,250,247,.82); }
+.language-switch button { width: 38px; height: 38px; border: 0; background: transparent; color: var(--ink); font-family: "DM Mono", monospace; font-size: 10px; cursor: pointer; }
+.language-switch button.active { background: var(--navy); color: white; }
 .menu-toggle { display: none; border: 0; background: none; }
 
 .hero {
@@ -300,6 +303,7 @@ footer div { display: flex; gap: 24px; }
   .nav.open { display: flex; }
   .nav a { padding: 13px 0; }
   .nav-cta { text-align: center; margin-top: 8px; }
+  .language-switch { position: absolute; right: 70px; top: 15px; }
   .hero { height: auto; min-height: 780px; grid-template-columns: 1fr; padding-top: 68px; background: linear-gradient(155deg, var(--paper) 0 70%, #dfe7e9 70% 100%); }
   .hero-copy { padding: 55px 0 20px; }
   h1 { font-size: clamp(48px, 14vw, 68px); }
