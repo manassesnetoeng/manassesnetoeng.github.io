@@ -122,6 +122,44 @@ function applyPageTranslations(language) {
 
   setText('#experiencia .section-kicker', copy.experienceKicker);
   setHtml('#experiencia .section-heading h2', copy.experienceTitle);
+
+  const timeline = document.querySelectorAll('#experiencia .timeline-item');
+  if (language === 'en') {
+    const experienceCopy = [
+      ['04.2025 — Present', 'Ford Motor Company · IEL', 'Design Research Engineer', 'Development of an intelligent interface for simulation-driven design, using AI to accelerate the vehicle component development cycle.', ['Workflow automation with Python, macros, and scripts', 'Standardization of inputs, outputs, and post-processing', 'Extraction and analysis of simulation results']],
+      ['2018 — Dec. 2026', 'Education & Robotics', 'Robotics Instructor', 'Creation of practical programming and electronics experiences to develop logic, teamwork, and problem-solving skills.', ['Pojuca City Hall: 2023–Dec. 2026', 'João-de-Barro School: 2023–2024', 'MTEK Educational Robotics: 2018–2024']],
+      ['2012 — Present', 'Scientific Research', 'Research Fellow', 'Participation in research funded by science and technology institutions in energy, drones, educational robotics, and smart devices.', ['CNPq and PICT / UNIRUY', 'Petrobras PFRH / IF Baiano', 'Pro-Extension / IF Baiano']]
+    ];
+    experienceCopy.forEach((item, index) => {
+      const article = timeline[index];
+      if (!article) return;
+      setText('.timeline-meta span', item[0], index);
+      setText('.timeline-meta strong', item[1], index);
+      setText('.timeline-content h3', item[2], index);
+      setText('.timeline-content > p', item[3], index);
+      article.querySelectorAll('.timeline-content li').forEach((li, liIndex) => {
+        if (item[4][liIndex]) li.textContent = item[4][liIndex];
+      });
+    });
+  } else {
+    const experienceCopy = [
+      ['04.2025 — Atual', 'Ford Motor Company · IEL', 'Engenheiro Pesquisador de Design', 'Desenvolvimento de interface inteligente para projeto guiado por simulação, usando IA para acelerar o ciclo de desenvolvimento de peças.', ['Automação de workflows com Python, macros e scripts', 'Padronização de entradas, saídas e pós-processamento', 'Extração e análise de resultados de simulação']],
+      ['2018 — dez. 2026', 'Educação & Robótica', 'Professor Instrutor de Robótica', 'Criação de experiências práticas de programação e eletrônica para o desenvolvimento de lógica, trabalho em equipe e resolução de problemas.', ['Prefeitura de Pojuca: 2023–dez. 2026', 'Colégio João-de-Barro: 2023–2024', 'MTEK Robótica Educacional: 2018–2024']],
+      ['2012 — Atual', 'Pesquisa científica', 'Pesquisador bolsista', 'Participação em projetos financiados por instituições de ciência e tecnologia nas áreas de energia, drones, robótica educativa e dispositivos inteligentes.', ['CNPq e PICT / UNIRUY', 'Petrobras PFRH / IF Baiano', 'Pró-reitoria de Extensão']]
+    ];
+    experienceCopy.forEach((item, index) => {
+      const article = timeline[index];
+      if (!article) return;
+      setText('.timeline-meta span', item[0], index);
+      setText('.timeline-meta strong', item[1], index);
+      setText('.timeline-content h3', item[2], index);
+      setText('.timeline-content > p', item[3], index);
+      article.querySelectorAll('.timeline-content li').forEach((li, liIndex) => {
+        if (item[4][liIndex]) li.textContent = item[4][liIndex];
+      });
+    });
+  }
+
   setText('#projetos .section-kicker', copy.projectKicker);
   setHtml('#projetos .section-heading h2', copy.projectTitle);
 
