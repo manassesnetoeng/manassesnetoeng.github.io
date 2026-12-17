@@ -91,7 +91,7 @@ const pageTranslations = {
 };
 
 function applyPageTranslations(language) {
-  const copy = pageTranslations[language] || pageTranslations.pt;
+  const copy = pageTranslations[language] || pageTranslations.en;
   document.title = copy.title;
 
   const setText = (selector, text, index = 0) => {
@@ -258,10 +258,11 @@ function applyPageTranslations(language) {
   if (mainContact) mainContact.innerHTML = `${copy.contactMain} <span>↗</span>`;
 }
 
-function setLanguage(language) {
-  const dictionary = translations[language] || translations.pt;
-  document.documentElement.lang = language === 'en' ? 'en' : 'pt-BR';
-  applyPageTranslations(language);
+function setLanguage(language, persist = false) {
+  const selectedLanguage = translations[language] ? language : 'en';
+  const dictionary = translations[selectedLanguage];
+  document.documentElement.lang = selectedLanguage === 'en' ? 'en' : 'pt-BR';
+  applyPageTranslations(selectedLanguage);
 
   document.querySelectorAll('[data-i18n]').forEach((element) => {
     const key = element.dataset.i18n;
@@ -278,19 +279,21 @@ function setLanguage(language) {
   });
 
   document.querySelectorAll('.language-switch button').forEach((button) => {
-    const active = button.dataset.lang === language;
+    const active = button.dataset.lang === selectedLanguage;
     button.classList.toggle('active', active);
     button.setAttribute('aria-pressed', String(active));
   });
 
-  localStorage.setItem('curriculum-language', language);
+  if (persist) {
+    localStorage.setItem('curriculum-language-preference', selectedLanguage);
+  }
 }
 
 document.querySelectorAll('.language-switch button').forEach((button) => {
-  button.addEventListener('click', () => setLanguage(button.dataset.lang));
+  button.addEventListener('click', () => setLanguage(button.dataset.lang, true));
 });
 
-setLanguage(localStorage.getItem('curriculum-language') || 'pt');
+setLanguage(localStorage.getItem('curriculum-language-preference') || 'en');
 
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.nav');
