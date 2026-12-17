@@ -197,8 +197,12 @@ function applyPageTranslations(language) {
       setHtml('#formacao .education-grid article:nth-child(' + (index + 1) + ') h3', item[1]);
       if (index === 4) {
         const paragraphs = card.querySelectorAll('p');
+        const videoLabel = card.querySelector('.language-video-label');
+        const videoEl = card.querySelector('.language-video');
         if (paragraphs[0]) paragraphs[0].innerHTML = '<strong>English</strong> · Intermediate';
         if (paragraphs[1]) paragraphs[1].innerHTML = '<strong>Spanish</strong> · Basic';
+        if (videoLabel) videoLabel.textContent = 'English presentation';
+        if (videoEl) videoEl.setAttribute('aria-label', 'Presentation video in English');
       } else {
         setText('#formacao .education-grid article:nth-child(' + (index + 1) + ') p', item[2]);
       }
@@ -218,8 +222,12 @@ function applyPageTranslations(language) {
       setHtml('#formacao .education-grid article:nth-child(' + (index + 1) + ') h3', item[1]);
       if (index === 4) {
         const paragraphs = card.querySelectorAll('p');
+        const videoLabel = card.querySelector('.language-video-label');
+        const videoEl = card.querySelector('.language-video');
         if (paragraphs[0]) paragraphs[0].innerHTML = '<strong>Inglês</strong> · Intermediário';
         if (paragraphs[1]) paragraphs[1].innerHTML = '<strong>Espanhol</strong> · Básico';
+        if (videoLabel) videoLabel.textContent = 'Apresentação em inglês';
+        if (videoEl) videoEl.setAttribute('aria-label', 'Vídeo de apresentação em inglês');
       } else {
         setText('#formacao .education-grid article:nth-child(' + (index + 1) + ') p', item[2]);
       }

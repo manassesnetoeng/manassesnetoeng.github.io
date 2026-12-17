@@ -263,6 +263,9 @@ h1 em, h2 em { color: var(--blue); font-family: Georgia, serif; font-weight: 400
 .education-grid h3 { margin: 55px 0 15px; font-size: 20px; line-height: 1.35; }
 .education-grid p { font-size: 12px; }
 .languages-card p { margin: 8px 0; }
+.language-video-box { margin-top: 16px; padding: 10px; border: 1px solid rgba(17,24,39,.18); background: rgba(255,255,255,.28); border-radius: 6px; }
+.language-video-label { display: block; margin-bottom: 8px; font-family: "DM Mono", monospace; font-size: 9px; text-transform: uppercase; color: rgba(17,24,39,.78); }
+.language-video { width: 100%; height: auto; max-height: 200px; display: block; border-radius: 4px; background: #051226; }
 
 .contact-section { min-height: 360px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--navy); color: white; text-align: center; }
 .contact-section p { margin: 0 0 15px; color: #b7c2cd; }
