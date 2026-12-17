@@ -180,6 +180,79 @@ function applyPageTranslations(language) {
 
   setText('#formacao .section-kicker', copy.educationKicker);
   setText('.recent-courses-heading span', copy.educationTitle);
+
+  const educationCards = document.querySelectorAll('#formacao .education-grid article');
+  if (language === 'en') {
+    const educationCopy = [
+      ['2026 · Completed', 'Postgraduate Degree in<br>AI and Machine Learning', 'Unopar Anhanguera'],
+      ['2026 · In progress', 'Specialization in AI applied to teaching didactics', 'Uninassau'],
+      ['2022 · Completed', 'Bachelor of Science in Control and Automation Engineering', 'Centro Universitário UniRuy'],
+      ['2016 · Completed', 'Technical Degree in<br>Oil and Gas', 'Federal Institute of Education, Science and Technology of Bahia'],
+      ['Languages', 'Communication', 'English · Intermediate', 'Spanish · Basic']
+    ];
+    educationCopy.forEach((item, index) => {
+      const card = educationCards[index];
+      if (!card) return;
+      setHtml('#formacao .education-grid article:nth-child(' + (index + 1) + ') span', item[0]);
+      setHtml('#formacao .education-grid article:nth-child(' + (index + 1) + ') h3', item[1]);
+      if (index === 4) {
+        const paragraphs = card.querySelectorAll('p');
+        if (paragraphs[0]) paragraphs[0].innerHTML = '<strong>English</strong> · Intermediate';
+        if (paragraphs[1]) paragraphs[1].innerHTML = '<strong>Spanish</strong> · Basic';
+      } else {
+        setText('#formacao .education-grid article:nth-child(' + (index + 1) + ') p', item[2]);
+      }
+    });
+  } else {
+    const educationCopy = [
+      ['2026 · Concluído', 'Pós-graduação em<br>IA e Machine Learning', 'Unopar Anhanguera'],
+      ['2026 · Em andamento', 'Especialização em IA aplicada à didática do ensino', 'Uninassau'],
+      ['2022 · Concluído', 'Bacharelado em Engenharia de Controle e Automação', 'Centro Universitário UniRuy'],
+      ['2016 · Concluído', 'Técnico em<br>Petróleo e Gás', 'Instituto Federal de Educação, Ciência e Tecnologia Baiano'],
+      ['Idiomas', 'Comunicação', 'Inglês · Intermediário', 'Espanhol · Básico']
+    ];
+    educationCopy.forEach((item, index) => {
+      const card = educationCards[index];
+      if (!card) return;
+      setHtml('#formacao .education-grid article:nth-child(' + (index + 1) + ') span', item[0]);
+      setHtml('#formacao .education-grid article:nth-child(' + (index + 1) + ') h3', item[1]);
+      if (index === 4) {
+        const paragraphs = card.querySelectorAll('p');
+        if (paragraphs[0]) paragraphs[0].innerHTML = '<strong>Inglês</strong> · Intermediário';
+        if (paragraphs[1]) paragraphs[1].innerHTML = '<strong>Espanhol</strong> · Básico';
+      } else {
+        setText('#formacao .education-grid article:nth-child(' + (index + 1) + ') p', item[2]);
+      }
+    });
+  }
+
+  const courseCards = document.querySelectorAll('.recent-courses-list > div');
+  if (language === 'en') {
+    const courseCopy = [
+      ['Visualisation and Data Intelligence', 'PUC-Rio ECOA · Completed'],
+      ['Fundamentals of CRM Low-Code Solutions', 'PUC-Rio ECOA · Completed'],
+      ['Introduction to LLMs', 'PUC-Rio ECOA · Completed']
+    ];
+    courseCards.forEach((card, index) => {
+      const title = card.querySelector('strong');
+      const subtitle = card.querySelector('span');
+      if (title) title.textContent = courseCopy[index][0];
+      if (subtitle) subtitle.textContent = courseCopy[index][1];
+    });
+  } else {
+    const courseCopy = [
+      ['Visualização e Inteligência de Dados', 'PUC-Rio ECOA · Concluído'],
+      ['Desenvolvimento de Soluções CRM em Low-Code', 'PUC-Rio ECOA · Concluído'],
+      ['Introdução a LLMs', 'PUC-Rio ECOA · Concluído']
+    ];
+    courseCards.forEach((card, index) => {
+      const title = card.querySelector('strong');
+      const subtitle = card.querySelector('span');
+      if (title) title.textContent = courseCopy[index][0];
+      if (subtitle) subtitle.textContent = courseCopy[index][1];
+    });
+  }
+
   setText('.contact-section > p', copy.contact);
   const mainContact = document.querySelector('.contact-actions > a:first-child');
   if (mainContact) mainContact.innerHTML = `${copy.contactMain} <span>↗</span>`;
