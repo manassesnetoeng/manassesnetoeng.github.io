@@ -2,6 +2,13 @@
 
 Currículo profissional interativo em HTML, CSS e JavaScript.
 
+## Versões em PDF
+
+- [Currículo em português](./curriculo-manasses-fernandes-costa-neto-pt.pdf)
+- [Resume in English](./curriculo-manasses-fernandes-costa-neto-en.pdf)
+
+Os PDFs são gerados a partir da página web e mantêm os links de contato e portfólio clicáveis.
+
 ## Visualizar localmente
 
 Abra `index.html` diretamente no navegador ou execute um servidor estático na pasta do projeto:

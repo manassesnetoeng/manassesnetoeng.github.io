@@ -21,7 +21,7 @@
   <header class="topbar">
     <a class="brand" href="#inicio" aria-label="Voltar ao início">
       <span class="brand-mark">M</span>
-      <span>MANASSÉS<span class="brand-dot">.</span></span>
+      <span>MANASSÉS FERNANDES COSTA NETO<span class="brand-dot">.</span></span>
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
       <span></span><span></span>
@@ -38,6 +38,27 @@
       <button type="button" data-lang="pt" aria-pressed="false">PT</button>
       <button type="button" data-lang="en" class="active" aria-pressed="true">EN</button>
     </div>
+    <div class="print-header print-only">
+      <strong>Manassés Fernandes Costa Neto</strong>
+      <div class="print-contacts">
+        <a href="https://www.linkedin.com/in/manassesfernandes">
+          <span class="print-contact-icon print-linkedin-icon" aria-hidden="true">in</span>
+          linkedin.com/in/manassesfernandes
+        </a>
+        <a href="mailto:manasses.Fernandes@outlook.com">
+          <svg class="print-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path>
+          </svg>
+          manasses.Fernandes@outlook.com
+        </a>
+        <a href="tel:+5571987414760">
+          <svg class="print-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M7 3 4 5c-1 1 0 5 4 9s8 5 9 4l3-3-4-3-2 2c-2-1-3-2-4-4l2-2-3-5z"></path>
+          </svg>
+          (71) 98741-4760
+        </a>
+      </div>
+    </div>
   </header>
 
   <main>
@@ -51,8 +72,14 @@
         <div class="hero-actions">
           <a class="button button-primary" href="#projetos" data-i18n="viewProjects">Ver projetos <span
               aria-hidden="true">↘</span></a>
-          <a class="button button-ghost" href="https://wa.me/5571987414760" target="_blank" rel="noreferrer"><span
+          <a class="button button-ghost pdf-download-link" data-pdf-link href="curriculo-manasses-fernandes-costa-neto-pt.pdf"
+            download data-i18n="downloadPdf">Currículo em PDF</a>
+          <a class="button button-ghost hero-whatsapp" href="https://wa.me/5571987414760" target="_blank" rel="noreferrer"><span
               data-i18n="whatsapp">WhatsApp</span> · (71) 98741-4760</a>
+          <a class="button button-ghost print-only" href="https://manassesnetoeng.github.io/">
+            <span data-i18n="fullDigitalVersion">Versão digital completa</span>
+            <span class="print-site-address">manassesnetoeng.github.io</span>
+          </a>
         </div>
         <dl class="hero-stats" aria-label="Resumo profissional">
           <div>
@@ -82,7 +109,7 @@
         </div>
         <div class="status-card">
           <span class="status-pulse"></span>
-          <div><small>Atuação atual</small><strong>Engenheiro Pesquisador</strong></div>
+          <div><small data-i18n="statusLabel">Atuação atual</small><strong data-i18n="statusRole">Engenheiro Pesquisador</strong></div>
         </div>
       </div>
     </section>
@@ -241,6 +268,7 @@
           </div>
         </article>
 
+        <div class="remaining-projects">
         <article class="project-card project-featured" data-category="pesquisa">
           <div class="project-top">
             <span class="project-number">03</span>
@@ -283,6 +311,12 @@
               <strong>Observatorio de la Economía Latinoamericana</strong>
               <span>Volume 22 · Número 4 · 2024</span>
             </a>
+            <div class="publication-highlight print-only">
+              <span class="publication-label">Publicação científica</span>
+              <strong>Observatorio de la Economía Latinoamericana</strong>
+              <span>Volume 22 · Número 4 · 2024</span>
+            </div>
+            <a class="project-link print-only" href="https://manassesnetoeng.github.io/"><span data-i18n="imagesFullDigitalVersion">Imagens na versão digital completa</span>: manassesnetoeng.github.io</a>
           </div>
         </article>
 
@@ -326,6 +360,7 @@
               PDF e Excel</p>
             <a class="project-link" href="https://www.floweven.com.br/" target="_blank" rel="noreferrer">Acessar sistema
               <span aria-hidden="true">↗</span></a>
+            <a class="project-link print-only" href="https://manassesnetoeng.github.io/"><span data-i18n="imagesFullDigitalVersion">Imagens na versão digital completa</span>: manassesnetoeng.github.io</a>
           </div>
         </article>
 
@@ -372,6 +407,7 @@
               <a class="project-link project-link-secondary" href="https://www.teraflow.app.br/teralink/login"
                 target="_blank" rel="noreferrer">Área do paciente <span aria-hidden="true">↗</span></a>
             </div>
+            <a class="project-link print-only" href="https://manassesnetoeng.github.io/"><span data-i18n="imagesFullDigitalVersion">Imagens na versão digital completa</span>: manassesnetoeng.github.io</a>
           </div>
         </article>
 
@@ -408,6 +444,7 @@
             <p class="project-tech">React Router · Interface responsiva · Deploy web · Componentização</p>
             <a class="project-link" href="https://femmic.com.br/" target="_blank" rel="noreferrer">Acessar website <span
                 aria-hidden="true">↗</span></a>
+            <a class="project-link print-only" href="https://manassesnetoeng.github.io/"><span data-i18n="imagesFullDigitalVersion">Imagens na versão digital completa</span>: manassesnetoeng.github.io</a>
           </div>
         </article>
 
@@ -445,6 +482,7 @@
             <p class="project-tech">Loja web · Sistema de matrículas · Interface responsiva · Deploy web</p>
             <a class="project-link" href="https://mtekrobotica.com.br/" target="_blank" rel="noreferrer">Acessar website
               <span aria-hidden="true">↗</span></a>
+            <a class="project-link print-only" href="https://manassesnetoeng.github.io/"><span data-i18n="imagesFullDigitalVersion">Imagens na versão digital completa</span>: manassesnetoeng.github.io</a>
           </div>
         </article>
 
@@ -499,6 +537,7 @@
                 href="https://www.itausocial.org.br/noticias/projetos-escolares-criam-solucoes-sustentaveis-para-suas-comunidades"
                 target="_blank" rel="noreferrer">COP30 <span aria-hidden="true">↗</span></a>
             </div>
+            <a class="project-link print-only" href="https://manassesnetoeng.github.io/"><span data-i18n="imagesFullDigitalVersion">Imagens na versão digital completa</span>: manassesnetoeng.github.io</a>
           </div>
         </article>
 
@@ -533,6 +572,7 @@
                 href="https://femmic.com.br/docs/DOCUMENTO_OFICIAL_CLASSIFICACAO_RANKING_PREMIADOS_FEMMIC_2026.pdf"
                 target="_blank" rel="noreferrer">Ranking oficial <span aria-hidden="true">↗</span></a>
             </div>
+            <a class="project-link print-only" href="https://manassesnetoeng.github.io/"><span data-i18n="imagesFullDigitalVersion">Imagens na versão digital completa</span>: manassesnetoeng.github.io</a>
           </div>
         </article>
 
@@ -571,6 +611,7 @@
                 Teórica</span><span>Orientação</span><span>Robótica Educacional</span></div>
           </div>
         </article>
+        </div>
       </div>
     </section>
 
@@ -607,6 +648,12 @@
               aria-label="Vídeo de apresentação em inglês">
               <source src="video%20apresenta%C3%A7%C3%A3o.mp4" type="video/mp4">
             </video>
+            <a class="language-video-print-link"
+              href="https://manassesnetoeng.github.io/video%20apresenta%C3%A7%C3%A3o.mp4" target="_blank"
+              rel="noreferrer">Watch presentation video ↗</a>
+            <a class="language-video-site-link print-only" href="https://manassesnetoeng.github.io/">
+              <span data-i18n="fullDigitalVersion">Versão digital completa</span>: manassesnetoeng.github.io
+            </a>
           </div>
         </article>
       </div>
@@ -656,7 +703,8 @@
   <footer>
     <p>© 2026 Manassés Fernandes Costa Neto</p>
     <div><a href="https://www.linkedin.com/in/manassesfernandes" target="_blank" rel="noreferrer">LinkedIn</a><a
-        href="mailto:manasses.Fernandes@outlook.com">E-mail</a></div>
+        href="mailto:manasses.Fernandes@outlook.com">E-mail</a><a class="pdf-download-link" data-pdf-link
+        href="curriculo-manasses-fernandes-costa-neto-pt.pdf" download data-i18n="downloadPdf">Currículo em PDF</a></div>
   </footer>
 
   <script src="script-v3.js"></script>

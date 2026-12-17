@@ -5,6 +5,11 @@ const translations = {
     heroLead: 'Engenheiro de Controle e Automação e pós-graduado em IA e Machine Learning, atuando como desenvolvedor e pesquisador em automação, otimização de processos, simulação e inteligência artificial.',
     viewProjects: 'Ver projetos',
     whatsapp: 'WhatsApp',
+    statusLabel: 'Atuação atual',
+    statusRole: 'Engenheiro Pesquisador',
+    downloadPdf: 'Currículo em PDF',
+    fullDigitalVersion: 'Versão digital completa',
+    imagesFullDigitalVersion: 'Imagens na versão digital completa',
     navAbout: 'Sobre', navExperience: 'Experiência', navProjects: 'Projetos', navEducation: 'Formação', navContact: 'Contato'
   },
   en: {
@@ -13,6 +18,11 @@ const translations = {
     heroLead: 'Control and Automation Engineer and postgraduate in AI and Machine Learning, working as a developer and researcher in automation, process optimization, simulation, and artificial intelligence.',
     viewProjects: 'View projects',
     whatsapp: 'WhatsApp',
+    statusLabel: 'Current role',
+    statusRole: 'Research Engineer',
+    downloadPdf: 'Resume (PDF)',
+    fullDigitalVersion: 'Full digital version',
+    imagesFullDigitalVersion: 'Images in the full digital version',
     navAbout: 'About', navExperience: 'Experience', navProjects: 'Projects', navEducation: 'Education', navContact: 'Contact'
   }
 };
@@ -95,9 +105,11 @@ function updateVideoModalCopy(language) {
   const title = document.querySelector('.video-modal-title');
   const closeButton = document.querySelector('.video-modal-close');
   const modalPlayer = document.querySelector('.video-modal-player');
+  const printLink = document.querySelector('.language-video-print-link');
   if (title) title.textContent = isEnglish ? 'English presentation' : 'Apresentação em inglês';
   if (closeButton) closeButton.setAttribute('aria-label', isEnglish ? 'Close video' : 'Fechar vídeo');
   if (modalPlayer) modalPlayer.setAttribute('aria-label', isEnglish ? 'Presentation video in English' : 'Vídeo de apresentação em inglês');
+  if (printLink) printLink.textContent = isEnglish ? 'Watch presentation video ↗' : 'Assistir vídeo de apresentação ↗';
 }
 
 function applyPageTranslations(language) {
@@ -312,6 +324,13 @@ function setLanguage(language, persist = false) {
     button.setAttribute('aria-pressed', String(active));
   });
 
+  document.querySelectorAll('[data-pdf-link]').forEach((pdfLink) => {
+    pdfLink.href = selectedLanguage === 'en'
+      ? 'curriculo-manasses-fernandes-costa-neto-en.pdf'
+      : 'curriculo-manasses-fernandes-costa-neto-pt.pdf';
+    pdfLink.setAttribute('download', pdfLink.href.split('/').pop());
+  });
+
   if (persist) {
     localStorage.setItem('curriculum-language-preference', selectedLanguage);
   }
@@ -321,7 +340,11 @@ document.querySelectorAll('.language-switch button').forEach((button) => {
   button.addEventListener('click', () => setLanguage(button.dataset.lang, true));
 });
 
-setLanguage(localStorage.getItem('curriculum-language-preference') || 'en');
+const requestedLanguage = new URLSearchParams(window.location.search).get('lang');
+const initialLanguage = translations[requestedLanguage]
+  ? requestedLanguage
+  : localStorage.getItem('curriculum-language-preference') || 'en';
+setLanguage(initialLanguage);
 
 const languageVideoToggle = document.querySelector('.language-video-toggle');
 const inlineLanguageVideo = document.querySelector('.language-video');
