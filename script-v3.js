@@ -1,16 +1,16 @@
 const translations = {
   pt: {
     available: 'Disponível para oportunidades',
-    heroTitle: 'Transformando<br><em>problemas reais</em><br>em sistemas úteis.',
-    heroLead: 'Engenheiro de Controle e Automação e pós-graduado em IA e Machine Learning, atuando como desenvolvedor e pesquisador em automação, otimização de processos, simulação e inteligência artificial.',
+    heroTitle: 'Engenharia<br><em>de produto</em><br>e automação.',
+    heroLead: 'Engenheiro de Controle e Automação com atuação em engenharia de produto, simulação e automação. Desenvolvo workflows CAD/CAE e soluções em Python, integrando otimização, análise de dados e IA ao ciclo de desenvolvimento.',
     viewProjects: 'Ver projetos',
     whatsapp: 'WhatsApp',
     navAbout: 'Sobre', navExperience: 'Experiência', navProjects: 'Projetos', navEducation: 'Formação', navContact: 'Contato'
   },
   en: {
     available: 'Available for opportunities',
-    heroTitle: 'Turning<br><em>real problems</em><br>into useful systems.',
-    heroLead: 'Control and Automation Engineer and postgraduate in AI and Machine Learning, working as a developer and researcher in automation, process optimization, simulation, and artificial intelligence.',
+    heroTitle: 'Product<br><em>engineering</em><br>& automation.',
+    heroLead: 'Control and Automation Engineer working in product engineering, simulation, and automation. I develop CAD/CAE workflows and Python solutions, integrating optimization, data analysis, and AI into the development cycle.',
     viewProjects: 'View projects',
     whatsapp: 'WhatsApp',
     navAbout: 'About', navExperience: 'Experience', navProjects: 'Projects', navEducation: 'Education', navContact: 'Contact'
@@ -89,6 +89,13 @@ const pageTranslations = {
     footerCourse: 'Recent completed courses'
   }
 };
+
+function getVideoToggleLabel(language, isExpanded) {
+  if (language === 'en') {
+    return isExpanded ? 'Reduce ↙' : 'Expand ⤢';
+  }
+  return isExpanded ? 'Reduzir ↙' : 'Ampliar ⤢';
+}
 
 function applyPageTranslations(language) {
   const copy = pageTranslations[language] || pageTranslations.en;
@@ -199,10 +206,14 @@ function applyPageTranslations(language) {
         const paragraphs = card.querySelectorAll('p');
         const videoLabel = card.querySelector('.language-video-label');
         const videoEl = card.querySelector('.language-video');
+        const videoToggle = card.querySelector('.language-video-toggle');
         if (paragraphs[0]) paragraphs[0].innerHTML = '<strong>English</strong> · Intermediate';
         if (paragraphs[1]) paragraphs[1].innerHTML = '<strong>Spanish</strong> · Basic';
         if (videoLabel) videoLabel.textContent = 'English presentation';
         if (videoEl) videoEl.setAttribute('aria-label', 'Presentation video in English');
+        if (videoToggle) {
+          videoToggle.textContent = getVideoToggleLabel('en', card.classList.contains('is-expanded'));
+        }
       } else {
         setText('#formacao .education-grid article:nth-child(' + (index + 1) + ') p', item[2]);
       }
@@ -224,10 +235,14 @@ function applyPageTranslations(language) {
         const paragraphs = card.querySelectorAll('p');
         const videoLabel = card.querySelector('.language-video-label');
         const videoEl = card.querySelector('.language-video');
+        const videoToggle = card.querySelector('.language-video-toggle');
         if (paragraphs[0]) paragraphs[0].innerHTML = '<strong>Inglês</strong> · Intermediário';
         if (paragraphs[1]) paragraphs[1].innerHTML = '<strong>Espanhol</strong> · Básico';
         if (videoLabel) videoLabel.textContent = 'Apresentação em inglês';
         if (videoEl) videoEl.setAttribute('aria-label', 'Vídeo de apresentação em inglês');
+        if (videoToggle) {
+          videoToggle.textContent = getVideoToggleLabel('pt', card.classList.contains('is-expanded'));
+        }
       } else {
         setText('#formacao .education-grid article:nth-child(' + (index + 1) + ') p', item[2]);
       }
@@ -302,6 +317,19 @@ document.querySelectorAll('.language-switch button').forEach((button) => {
 });
 
 setLanguage(localStorage.getItem('curriculum-language-preference') || 'en');
+
+const languagesCard = document.querySelector('.languages-card');
+const languageVideoToggle = document.querySelector('.language-video-toggle');
+
+languageVideoToggle?.addEventListener('click', () => {
+  if (!languagesCard) return;
+  const isExpanded = languagesCard.classList.toggle('is-expanded');
+  languageVideoToggle.setAttribute('aria-expanded', String(isExpanded));
+  languageVideoToggle.textContent = getVideoToggleLabel(
+    document.documentElement.lang === 'en' ? 'en' : 'pt',
+    isExpanded
+  );
+});
 
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.nav');
