@@ -1,16 +1,16 @@
 const translations = {
   pt: {
     available: 'Disponível para oportunidades',
-    heroTitle: 'Engenharia<br><em>de produto</em><br>e automação.',
-    heroLead: 'Engenheiro de Controle e Automação com atuação em engenharia de produto, simulação e automação. Desenvolvo workflows CAD/CAE e soluções em Python, integrando otimização, análise de dados e IA ao ciclo de desenvolvimento.',
+    heroTitle: 'Transformando<br><em>problemas reais</em><br>em sistemas úteis.',
+    heroLead: 'Engenheiro de Controle e Automação e pós-graduado em IA e Machine Learning, atuando como desenvolvedor e pesquisador em automação, otimização de processos, simulação e inteligência artificial.',
     viewProjects: 'Ver projetos',
     whatsapp: 'WhatsApp',
     navAbout: 'Sobre', navExperience: 'Experiência', navProjects: 'Projetos', navEducation: 'Formação', navContact: 'Contato'
   },
   en: {
     available: 'Available for opportunities',
-    heroTitle: 'Product<br><em>engineering</em><br>& automation.',
-    heroLead: 'Control and Automation Engineer working in product engineering, simulation, and automation. I develop CAD/CAE workflows and Python solutions, integrating optimization, data analysis, and AI into the development cycle.',
+    heroTitle: 'Turning<br><em>real problems</em><br>into useful systems.',
+    heroLead: 'Control and Automation Engineer and postgraduate in AI and Machine Learning, working as a developer and researcher in automation, process optimization, simulation, and artificial intelligence.',
     viewProjects: 'View projects',
     whatsapp: 'WhatsApp',
     navAbout: 'About', navExperience: 'Experience', navProjects: 'Projects', navEducation: 'Education', navContact: 'Contact'
